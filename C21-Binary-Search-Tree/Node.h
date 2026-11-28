@@ -1,5 +1,6 @@
 #pragma once
 #include <ostream>
+#include <iomanip>
 #include <sstream>
 #include <string>
 using namespace std;
@@ -28,12 +29,12 @@ public:
 
     friend ostream& operator<<(ostream& sout, const Node& node) {
         sout
-            << "  A: " << &node
-            << "  Data: " << node.data
+            << "  A: " <<  &node
+            << "  Data: " << left << setw(10) << node.data
             << "  Extra: " << node.extra
-            << "  L: " << label(node.leftChild)
-            << "  R: " << label(node.rightChild)
-            << "  P: " << label(node.parent);
+            << "  L: " << left << setw(10) << label(node.leftChild)
+            << "  R: " << left << setw(10) << label(node.rightChild)
+            << "  P: " << left << setw(10) << label(node.parent);
         return sout;
     }
 

@@ -6,12 +6,28 @@
 #include "BST.h"
 using namespace std;
 
-void experiment01() {
-    Node<int> n1(20);
-    Node<int> n2(10);
-    Node<int> n3(30);
+// ---------------------------------------------------------------------------------
+// Prototypes
+// ---------------------------------------------------------------------------------
+void experiment01();    //Test node linking - Make a tree 'by-hand'
+void experiment02();    //Make a BST, test insert and traversal
+void experiment03();    //Make a BST - test remove a leaf node (Hibbard's a'gorithm)
+void experiment04();    // Make a BST - test removal of a node having one child only
+void experiment05();    // Make a BST - test removal of a node having two children
+void report(BST<int>& tree, int v, string note); //remove node v - show comments
+int  main();
 
-    n1.leftChild = &n2;
+// --------------------------------------------------------------------------------
+void experiment01() {
+    //      20
+    //     /  \
+    //    10  30
+
+    Node<int> n1(20);   
+    Node<int> n2(10);   
+    Node<int> n3(30);   
+
+    n1.leftChild  = &n2;
     n1.rightChild = &n3;
     n2.parent = &n1;
     n3.parent = &n1;
@@ -21,7 +37,7 @@ void experiment01() {
     cout << "n3 " << n3 << endl;
 }
 
-//---------------------------------------------------------------------------------
+// ---------------------------------------------------------------------------------
 void experiment03()
 {
     cout << "=== Test: remove - Case 1 (leaf) ===\n\n";
@@ -33,13 +49,15 @@ void experiment03()
 
     // Leaves in this tree: 45, 59, 67, 101
     for (int v : { 59, 45, 101 }) {
-        cout << "\nRemove " << v << ": " << (tree.remove(v) ? "removed" : "NOT removed")
+        cout << "\nRemove " << v << ": " 
+            << (tree.remove(v) ? "removed" : "NOT removed")
             << "   size = " << tree.size() << '\n';
         tree.showTree();
     }
 
     // 57 became a leaf after 59 was removed
-    cout << "\nRemove 57 (now a leaf): " << (tree.remove(57) ? "removed" : "NOT removed")
+    cout << "\nRemove 57 (now a leaf): " 
+        << (tree.remove(57) ? "removed" : "NOT removed")
         << "   size = " << tree.size() << '\n';
     tree.showTree();
 
@@ -49,12 +67,13 @@ void experiment03()
     // Edge case: the root is the only node, so it is also a leaf.
     BST<int> single;
     single.insert(42);
-    cout << "\nSingle-node tree, remove 42: " << (single.remove(42) ? "removed" : "NOT removed")
+    cout << "\nSingle-node tree, remove 42: " 
+        << (single.remove(42) ? "removed" : "NOT removed")
         << "   size = " << single.size() << '\n';
     single.showTree();
 }
 
-
+// ----------------------------------------------------------------------------------------
 void experiment02() {
     //Insert values: 60, 55, 100, 45, 57, 67, 107, 101, 59
     cout << "=== Test: insert and showTree ===\n\n";
@@ -97,6 +116,7 @@ void report(BST<int>& tree, int v, string note)
     tree.showTree();
 }
 
+// ----------------------------------------------------------------------------------------
 void experiment04()
 {
     cout << "=== Test: remove - Case 2 (one child) ===\n\n";
@@ -169,7 +189,7 @@ void experiment05() {
 // ----------------------------------------------------------------------------------
 int main()
 {
-    //experiment01(); //Make a tree 'by-hand'
+    //experiment01(); //Test node linking - Make a tree 'by-hand'
     experiment02(); //Make a BST, test insert and traversal
     //experiment03();  //Make a BST - test remove a leaf node (Hibbard's a'gorithm)
     //experiment04(); // Make a BST - test removal of a node having one child only
