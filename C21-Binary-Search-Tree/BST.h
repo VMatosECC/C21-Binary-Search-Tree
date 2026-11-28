@@ -141,9 +141,13 @@ public:
     // -------------------------------------------------------------------------
     // Helper functions - calling traditional tree traversal methods
     // -------------------------------------------------------------------------
-    void preorder() { preorder(root); }
-    void postorder() { postorder(root); }
-    void inorder() { inorder(root); }
+    void preorder()     { preorder(root); }
+    void postorder()    { postorder(root); }
+    void inorder()      { inorder(root); }
+
+    int  countDescendants() { return countDescendants(root); }
+    int  nodeHeight()       { return nodeHeight(root); }
+
 
 private:
     Node<T>* root = nullptr;
@@ -297,4 +301,36 @@ private:
         else
             removeOneChild(rmo);                  // Case 2 (left child only)
     }
+
+	// ----------------------------------------------------------------------------------
+    // TODO: Test the following method
+    // Goal: 'Decorate' the nodes adding their number of children (use the extra field)
+    // ----------------------------------------------------------------------------------
+	int countDescendants(Node<T>* node) {
+		if (node == nullptr) {
+			return 0;
+		}
+		int countLeftChildren = countDescendants(node->leftChild);
+		int countRightChildren = countDescendants(node->rightChild);
+		//add the total left and right descendants of the node
+		node->extra = countLeftChildren + countRightChildren;
+		//now, include the current node as a descendant
+		return 1 + countLeftChildren + countRightChildren;
+	}
+
+	//------------------------------------------------------------------------------
+	// Goal: Add to each node its height (leaves are at level zero)
+    // -----------------------------------------------------------------------------
+	int nodeHeight(Node<T>* node) {
+		if (node == nullptr) {
+			return 0;
+		}
+		int leftHeight = nodeHeight(node->leftChild);
+		int rightHeight = nodeHeight(node->rightChild);
+		//choose the tallest subtree
+		node->extra = max(leftHeight, rightHeight);
+		//add current level to the height
+		return 1 + max(leftHeight, rightHeight);
+	}
+
 };

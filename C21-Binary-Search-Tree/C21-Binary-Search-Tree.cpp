@@ -37,42 +37,6 @@ void experiment01() {
     cout << "n3 " << n3 << endl;
 }
 
-// ---------------------------------------------------------------------------------
-void experiment03()
-{
-    cout << "=== Test: remove - Case 1 (leaf) ===\n\n";
-
-    BST<int> tree;
-    for (int v : { 60, 55, 100, 45, 57, 67, 107, 101, 59 })
-        tree.insert(v);
-    tree.showTree();
-
-    // Leaves in this tree: 45, 59, 67, 101
-    for (int v : { 59, 45, 101 }) {
-        cout << "\nRemove " << v << ": " 
-            << (tree.remove(v) ? "removed" : "NOT removed")
-            << "   size = " << tree.size() << '\n';
-        tree.showTree();
-    }
-
-    // 57 became a leaf after 59 was removed
-    cout << "\nRemove 57 (now a leaf): " 
-        << (tree.remove(57) ? "removed" : "NOT removed")
-        << "   size = " << tree.size() << '\n';
-    tree.showTree();
-
-    cout << "\nRemove 999 (not in tree): "
-        << (tree.remove(999) ? "removed (WRONG)" : "not found (correct)") << '\n';
-
-    // Edge case: the root is the only node, so it is also a leaf.
-    BST<int> single;
-    single.insert(42);
-    cout << "\nSingle-node tree, remove 42: " 
-        << (single.remove(42) ? "removed" : "NOT removed")
-        << "   size = " << single.size() << '\n';
-    single.showTree();
-}
-
 // ----------------------------------------------------------------------------------------
 void experiment02() {
     //Insert values: 60, 55, 100, 45, 57, 67, 107, 101, 59
@@ -104,8 +68,52 @@ void experiment02() {
     cout << "\nPre-order traversal (Root-Left-Right)\n";
     tree.preorder();
 
+    //Additional methods
+    cout << "\nCount descendants " << tree.countDescendants() << endl;
+    tree.showTree();
 
+    cout << "\nCalculate node height\n";
+    tree.nodeHeight();
+    tree.showTree();
 }
+
+// ---------------------------------------------------------------------------------
+void experiment03()
+{
+    cout << "=== Test: remove - Case 1 (leaf) ===\n\n";
+
+    BST<int> tree;
+    for (int v : { 60, 55, 100, 45, 57, 67, 107, 101, 59 })
+        tree.insert(v);
+    tree.showTree();
+
+    // Leaves in this tree: 45, 59, 67, 101
+    for (int v : { 59, 45, 101 }) {
+        cout << "\nRemove " << v << ": "
+            << (tree.remove(v) ? "removed" : "NOT removed")
+            << "   size = " << tree.size() << '\n';
+        tree.showTree();
+    }
+
+    // 57 became a leaf after 59 was removed
+    cout << "\nRemove 57 (now a leaf): "
+        << (tree.remove(57) ? "removed" : "NOT removed")
+        << "   size = " << tree.size() << '\n';
+    tree.showTree();
+
+    cout << "\nRemove 999 (not in tree): "
+        << (tree.remove(999) ? "removed (WRONG)" : "not found (correct)") << '\n';
+
+    // Edge case: the root is the only node, so it is also a leaf.
+    BST<int> single;
+    single.insert(42);
+    cout << "\nSingle-node tree, remove 42: "
+        << (single.remove(42) ? "removed" : "NOT removed")
+        << "   size = " << single.size() << '\n';
+    single.showTree();
+}
+
+
 
 // -----------------------------------------------------------------------------------
 void report(BST<int>& tree, int v, string note)
