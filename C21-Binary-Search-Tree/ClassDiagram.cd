@@ -7,5 +7,12 @@
       <FileName>Node.h</FileName>
     </TypeIdentifier>
   </Class>
+  <Class Name="BST&lt;T&gt;">
+    <Position X="4.5" Y="1" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AMAAAAAAAABAGgAEBMAgAEACAABAQAAQAAAgCAAAIQA=</HashCode>
+      <FileName>BST.h</FileName>
+    </TypeIdentifier>
+  </Class>
   <Font Name="Segoe UI" Size="9" />
 </ClassDiagram>

@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="C21-Binary-Search-Tree/C21-Binary-Search-Tree.vcxproj" />
+  <Project Path="C21-Binary-Search-Tree/C21-Binary-Search-Tree.vcxproj" Id="80df0666-57b6-4485-8bac-563004e7842e" />
 </Solution>
