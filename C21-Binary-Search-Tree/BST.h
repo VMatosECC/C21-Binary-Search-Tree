@@ -161,7 +161,8 @@ private:
         if (node == nullptr) return;
 
         showTree(node->rightChild, level + 1);          // right side on top
-        cout << *node << endl;
+        //cout << *node << endl;
+        cout << std::string(6 * level, ' ') << node->data << endl;
         showTree(node->leftChild, level + 1);           // left side below
     }
 
